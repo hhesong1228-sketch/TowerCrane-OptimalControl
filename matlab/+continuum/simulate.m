@@ -8,7 +8,7 @@ for k=1:numel(t)
  q=z(k,1:c.n).'; v=z(k,c.n+1:end).';
  [~,~,~,phi,phid,~,a]=continuum.assemble(t(k),q,v,p,c);
  [~,lam,res]=continuum.rhs(t(k),z(k,:).',p,c);
- fields={'energy','L','axialForceMin','aleForceNorm','topX','tipY','theta'};
+ fields={'energy','L','axialForceMin','aleForceNorm','topX','tipY','rearTipY','theta'};
  for j=1:numel(fields), out.(fields{j})(k,1)=a.(fields{j}); end
  out.constraint(k,1)=norm(phi,inf); out.velocityConstraint(k,1)=norm(phid,inf);
  out.lambda(k,:)=lam.'; out.residual(k,1)=res; out.suspension(k,:)=a.suspension.';

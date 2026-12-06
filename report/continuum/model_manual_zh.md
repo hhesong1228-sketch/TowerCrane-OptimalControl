@@ -1,5 +1,7 @@
 # 连续体塔身—起重臂与 ANCF 吊索耦合模型说明书
 
+**版本提示（2026-12-06）：**本说明书保留 2026-11-02 的无后臂模型推导。当前 `tower_crane_continuum_ancf` 入口已增加柔性后臂及端部集中配重；新增项、参数及验证状态见 [配重建模说明](counterweight_model_zh.md)。下文历史公式与旧结果不包含该新增项。
+
 版本：2026-11-02。配套入口：`matlab/tower_crane_continuum_ancf.m`。
 
 2026-11-02 修正：在 X 向右、Y 向下、塔身坐标 z 向上的定义下，臂根转角应为 +wT′(H)。本版已统一修正运动学、惯性、重力与输出；旧版结果保存在 legacy_before_sign_fix/。重新验证见 structure_validation_corrected/。

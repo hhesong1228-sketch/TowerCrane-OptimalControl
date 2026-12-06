@@ -98,3 +98,15 @@ summarize_fast_hoist;               % 与原 6 s 工况汇总比较
 
 全部保留塔身、吊臂各两阶。汇总依赖 `report/singlepend_aleancf/comparison.mat`
 中的原工况结果；输出在 `report/fast_hoist/`。
+
+## 后方平衡臂与末端配重
+
+`tower_crane_continuum_ancf` 与 `tower_crane_counterweight` 均启用柔性后臂及末端集中配重；`continuum.parameters()` 保留旧验证脚本所用的无后臂基准参数。
+
+```matlab
+addpath('matlab'); setup_paths;
+test_counterweight;
+out = tower_crane_counterweight;
+```
+
+推导和适用范围见 [建模说明](../report/continuum/counterweight_model_zh.md)。示例配重 50 kg、后臂长 1.5 m，实际值需按设备修改。

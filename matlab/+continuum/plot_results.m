@@ -2,8 +2,15 @@ function plot_results(out,folder)
 if ~exist(folder,'dir'), mkdir(folder); end
 f=figure('Visible','off','Color','w','Position',[100 100 1200 800]);
 tiledlayout(3,2); t=out.t;
-nexttile; plot(t,1000*[out.topX-out.topX(1),out.tipY-out.tipY(1)]); grid on;
-xlabel('Time (s)'); ylabel('Change from initial (mm)'); legend('Tower top x','Jib tip y');
+nexttile;
+if out.c.nr>0
+ plot(t,1000*[out.topX-out.topX(1),out.tipY-out.tipY(1),out.rearTipY-out.rearTipY(1)]);
+ legend('Tower top x','Jib tip y','Rear tip y');
+else
+ plot(t,1000*[out.topX-out.topX(1),out.tipY-out.tipY(1)]);
+ legend('Tower top x','Jib tip y');
+end
+grid on; xlabel('Time (s)'); ylabel('Change from initial (mm)');
 nexttile; plot(t,out.theta*180/pi); grid on; xlabel('Time (s)'); ylabel('Payload chord angle (deg)');
 nexttile; plot(t,[out.L,out.z(:,out.c.ix)]); grid on; xlabel('Time (s)'); ylabel('Length / position (m)'); legend('Rope material length','Trolley x');
 nexttile; plot(t,out.axialForceMin); grid on; xlabel('Time (s)'); ylabel('Min. sampled axial force (N)');
@@ -17,6 +24,13 @@ for k=unique(round(linspace(1,numel(t),5)))
  q=out.z(k,1:c.n).';
  plot(continuum.modes(z,p.H,c.nt)*q(c.it),p.H-z,'Color',[.6 .6 .6]);
  plot(x+c.top*q(c.it),x*(c.slope*q(c.it))+continuum.modes(x,p.B,c.nj)*q(c.ij),'Color',[.4 .4 .4]);
+ if c.rearMass>0
+  s=linspace(0,c.counterjibLength,100)';
+  rearY=-s*(c.slope*q(c.it))+continuum.modes(s,c.counterjibLength,c.nr)*q(c.ir);
+  rearX=-s+c.top*q(c.it);
+  plot(rearX,rearY,'Color',[.3 .3 .3]);
+  plot(rearX(end),rearY(end),'ks','MarkerFaceColor',[.3 .3 .3]);
+ end
  rope=[];
  for e=1:p.nElem
   for u=linspace(0,1,15)
