@@ -1,0 +1,21 @@
+{
+  "language": "zh",
+  "source": "report/counterweight/simulation.mat",
+  "sha256": "fba1a950c2a61052e84f13e06d4b0f5cb0836405d83461dead270500accce35a",
+  "duration_s": 20.0,
+  "simulation_duration_s": 60.0,
+  "playback_speed": 3.0,
+  "rope_initial_m": 30.0,
+  "rope_final_m": 10.0,
+  "hoist_duration_s": 30.0,
+  "frame_count": 600,
+  "fps": 30,
+  "resolution": [
+    1600,
+    900
+  ],
+  "samples": 1201,
+  "max_constraint_m": 4.391154106997419e-12,
+  "geometry_checks": "tower top, jib tip, rear jib tip, cable suspension and payload endpoints match MATLAB output",
+  "magnification": "main 1x; inset 10x increment from initial configuration"
+}

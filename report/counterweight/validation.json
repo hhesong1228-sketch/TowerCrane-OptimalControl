@@ -1,0 +1,11 @@
+{
+  "source_sha256": "fba1a950c2a61052e84f13e06d4b0f5cb0836405d83461dead270500accce35a",
+  "rope_initial_m": 30.0,
+  "rope_final_m": 10.0,
+  "hoist_start_s": 10.0,
+  "hoist_duration_s": 30.0,
+  "peak_hoist_speed_m_s": 1.25,
+  "min_tension_N": 9639.637412455215,
+  "max_angle_deg": 3.966242798686519,
+  "max_constraint_m": 4.391154106997419e-12
+}

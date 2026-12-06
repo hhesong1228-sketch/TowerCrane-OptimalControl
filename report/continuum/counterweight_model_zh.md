@@ -54,6 +54,8 @@ V_c=\tfrac12 EI_c\int_0^{B_c}(\chi''(s)\rho)^2\,ds
 
 ## 静态平衡及参数选择
 
+当前默认参数已切换为工程尺度：塔高 40 m、前臂 58 m、后臂 15 m、吊绳 30→10 m，配重 12000 kg，仿真 60 s。来源、假设及质量/刚度见 [MATLAB 运行指南](../../matlab/README.md)。下文的小尺寸数值与 10 s 验证结果保留为历史案例，不代表当前默认参数。
+
 令后部一阶质量矩 S_r=m_c B_c+μ_c B_c²/2。吊索竖直、固定小车位置 x 时，塔顶所受静态净力矩（使前臂向下为正）为
 
 \[
@@ -68,7 +70,7 @@ m_c^*=\frac{\mu_JB^2/2+(m_T+m_P+\rho_A L)x-\mu_cB_c^2/2}{B_c}.
 
 这只平衡一个静态工况，不消除前臂自身弯曲，也不意味着移动小车、变绳长或摆动过程中始终平衡。若计算得到负质量，说明该工况不适合按给定后臂参数实现零力矩。
 
-演示参数 Bc=1.5 m、μc=8 kg/m、EI_c=3×10⁴ N·m²、mc=50 kg，均未标定。原初始工况 x=2 m、L=2 m 时，零力矩配重为 51.6 kg；50 kg 示例留有 23.544 N·m 正向净力矩（无后部质量时为 847.584 N·m）。动态响应和频率还受新增惯性影响，不能由静态力矩比例直接推断。
+历史实验室尺度演示参数 Bc=1.5 m、μc=8 kg/m、EI_c=3×10⁴ N·m²、mc=50 kg，均未标定。原初始工况 x=2 m、L=2 m 时，零力矩配重为 51.6 kg；50 kg 示例留有 23.544 N·m 正向净力矩（无后部质量时为 847.584 N·m）。动态响应和频率还受新增惯性影响，不能由静态力矩比例直接推断。
 
 ## 运行
 
@@ -84,10 +86,10 @@ out = tower_crane_counterweight;
 
 ```matlab
 p=continuum.counterweight_parameters();
-p.counterweightMass=50;       % kg，末端点质量
-p.counterjibLength=1.5;       % m，塔顶至配重质心的水平力臂
-p.counterjibDensity=8;        % kg/m，柔性平衡臂均布质量
-p.EICounterjib=3e4;         % N·m²，后臂弯曲刚度
+p.counterweightMass=12000;       % kg，末端点质量
+p.counterjibLength=15;       % m，塔顶至配重质心的水平力臂
+p.counterjibDensity=150;        % kg/m，柔性平衡臂均布质量
+p.EICounterjib=2e9;         % N·m²，后臂弯曲刚度
 p.nRear=2;                 % 后臂保留模态数
 out=continuum.simulate(p);
 ```
@@ -100,4 +102,6 @@ out=continuum.simulate(p);
 
 ### 本次执行记录
 
-独立 Python 数值核对：16 阶后臂模态在端点配重与均布自重作用下的端点挠度为 0.020049003 m，解析解为 0.020049188 m，相对误差约 9.2×10⁻⁶。MATLAB 普通批处理及 `-nojvm -nodisplay` 均在启动阶段报错 `Incompatible processor ... neon`，因此本次未执行成功 MATLAB 回归和完整动态仿真，也未生成新的响应图。上述新模型测试为已提供的待运行验证，不能视为已通过。
+独立 Python 数值核对：16 阶后臂模态在端点配重与均布自重作用下的端点挠度为 0.020049003 m，解析解为 0.020049188 m，相对误差约 9.2×10⁻⁶。2026-12-06 在沙箱外成功运行 MATLAB：后臂解析静挠度、惯性耦合、静平衡和能量守恒测试通过，固定域测试能量漂移 9.507×10⁻¹² J。完成 10 s 新模型仿真，最大位置约束误差 2.865×10⁻¹² m。此前 neon 启动错误出现在沙箱环境中。
+
+结果位于 `report/counterweight/`；二维视频及预览位于 `presentation/animation/counterweight/`。动画由 `scripts/animate_counterweight.py` 根据新 MAT 状态生成，主图位移比例为 1，插图相对初始构形的结构振动放大 10 倍。
