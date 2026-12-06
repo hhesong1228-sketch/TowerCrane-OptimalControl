@@ -1,0 +1,15 @@
+{
+  "language": "zh",
+  "source": "report/counterweight/simulation.mat",
+  "sha256": "5e5419035f1f06ea9e4de3e6d990238a1317de59a545ea092291bdcbd706994a",
+  "duration_s": 10,
+  "fps": 30,
+  "resolution": [
+    1600,
+    900
+  ],
+  "samples": 501,
+  "max_constraint_m": 2.864819492742754e-12,
+  "geometry_checks": "tower top, jib tip, cable suspension and payload endpoints match MATLAB output",
+  "magnification": "main 1x; inset 10x increment from initial configuration"
+}
