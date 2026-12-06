@@ -1,5 +1,7 @@
 # 連続体タワー・ジブと ANCF 吊りロープの連成モデル説明書
 
+**版に関する注意（2026-12-06）：**本書の式と既存の結果は後方ジブのない旧モデルの記録です。現在の `tower_crane_continuum_ancf` 実行ファイルには柔軟な後方ジブと先端集中カウンターウェイトを追加しました。追加の式とパラメータは [中国語の更新資料](counterweight_model_zh.md) を参照してください。
+
 版：2026-11-02。実行ファイル：`matlab/tower_crane_continuum_ancf.m`。
 
 2026-11-02 修正：X を右向き、Y を下向き、タワー座標 z を上向きとすると、ジブ根元の回転角は +wT′(H) となる。本版では運動学、慣性、重力、出力の符号を統一して修正した。旧結果は legacy_before_sign_fix/、再検証は structure_validation_corrected/ に保存する。

@@ -75,7 +75,7 @@ out = tower_crane_aleancf;
 
 ## 连续体塔身—起重臂 + ANCF / ALE-ANCF 吊索
 
-塔身与臂架采用 Euler–Bernoulli 连续梁假设模态法，包含塔顶平移、转角和移动小车的惯性耦合。吊索与吊物通过位置约束连接，使用加速度级鞍点系统与约束稳定化求解。底座固支，二维平面演示模型。
+塔身、前臂和后方平衡臂采用 Euler–Bernoulli 连续梁假设模态法，包含塔顶平移、转角和移动小车的惯性耦合。吊索与吊物通过位置约束连接，使用加速度级鞍点系统与约束稳定化求解。底座固支，二维平面演示模型。
 
 ```matlab
 addpath('matlab'); setup_paths;
@@ -89,7 +89,7 @@ test_continuum_ancf;
 - [几何快照](report/continuum/geometry.png)
 - [验证记录](report/continuum/validation.txt)
 
-默认各保留两阶梁模态和三个绳单元，支持固定索长与规定材料坐标的收放绳。示例参数未经过真实塔吊标定。
+当前仿真入口对三根梁各保留两阶模态和三个绳单元，支持固定索长与规定材料坐标的收放绳。示例参数未经过真实塔吊标定。
 
 ### 连续体耦合模型双语 PDF
 
@@ -142,3 +142,15 @@ plot_continuum_static_validation;
 - [各项误差随模态阶数变化曲线（7 页 PDF）](output/pdf/continuum_error_convergence_zh.pdf)
 
 旧默认算例和说明书归档于 `report/continuum/legacy_before_sign_fix/`。符号正确与模态精度达标是不同检查项；16 阶臂端静挠度仍有约 1.6–1.7% 截断误差。
+
+## 后方平衡臂与末端配重
+
+`tower_crane_continuum_ancf` 与 `tower_crane_counterweight` 现均启用柔性后臂及末端集中配重。`continuum.parameters()` 仍提供无后臂的历史基准参数，供旧验证脚本复现。
+
+```matlab
+addpath('matlab'); setup_paths;
+test_counterweight;
+out = tower_crane_counterweight;
+```
+
+推导和适用范围见 [建模说明](report/continuum/counterweight_model_zh.md)。示例配重 50 kg、后臂长 1.5 m，实际值需按设备修改。
