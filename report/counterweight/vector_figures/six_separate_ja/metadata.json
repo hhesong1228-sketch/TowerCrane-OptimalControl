@@ -1,0 +1,15 @@
+{
+  "source": "report/counterweight/simulation.mat",
+  "sha256": "fba1a950c2a61052e84f13e06d4b0f5cb0836405d83461dead270500accce35a",
+  "count": 6,
+  "format": [
+    "svg",
+    "pdf",
+    "png"
+  ],
+  "shaded_interval_s": [
+    10,
+    40
+  ],
+  "constraint_definition": "upper/lower infinity norm of X,Y; trolley absolute x-x_d"
+}
