@@ -15,11 +15,12 @@ LANG = ARGS.lang
 EMPHASIS = ARGS.emphasis
 JA = {
 '柔性塔吊 · 耦合动力学仿真': '柔軟タワークレーンの連成動力学シミュレーション',
-'柔性塔身 / 前臂 / 后臂 + 末端集中配重 + ALE–ANCF 吊索': '連続体タワー・ジブ + ALE–ANCF ロープ  |  剛接合部の符号修正後の標準ケース',
+'柔性塔身 / 前臂 / 后臂 + 末端集中配重 + ALE–ANCF 吊索': '柔軟タワー・主ジブ・カウンタージブ ＋ 先端集中質量 ＋ ALE–ANCF 吊索',
 '水平位置 x / m': '水平位置 x / m',
 '距塔顶向下 y / m': 'タワー頂部から下向き y / m',
 '未变形参考': '無変形時の形状',
-'柔性塔身 / 起重臂': '柔軟タワー・ジブ',
+'柔性塔身 / 起重臂': '柔軟タワー・主ジブ',
+'末端集中配重': '先端集中質量（カウンタウェイト）',
 '柔性吊索': '柔軟ロープ',
 '整体运动 · 真实位移比例': '全体の運動・変位倍率 1 倍',
 '相对初始构形的结构振动 ×10': '初期形状からの振動変位 ×10',
@@ -105,7 +106,7 @@ ax.plot([0,0,p['B']],[p['H'],0,0],color='#bdc8d2',ls='--',lw=1.8,label=translate
 ax.plot([-0.03*p['B'],0.03*p['B']],[p['H']*1.01,p['H']*1.01],color='#19334b',lw=7)
 tl,=ax.plot([],[],color='#176c92',lw=5,label=translate('柔性塔身 / 起重臂')); jl,=ax.plot([],[],color='#176c92',lw=5)
 rear_line,=ax.plot([],[],color='#176c92',lw=5)
-cw,=ax.plot([],[],marker='s',ms=20,color='#58616a',label='末端集中配重')
+cw,=ax.plot([],[],marker='s',ms=20,color='#58616a',label=translate('末端集中配重'))
 rl,=ax.plot([],[],color='#e39a2b',lw=3,label=translate('柔性吊索'))
 tr,=ax.plot([],[],marker='s',ms=17 if EMPHASIS else 12,color='#19334b'); payload,=ax.plot([],[],marker='s',ms=24 if EMPHASIS else 18,color='#df674b')
 ax.legend(loc='lower right',fontsize=10,frameon=False)
@@ -120,7 +121,7 @@ chart=fig.add_axes([.64,.22,.30,.24]); ang=np.rad2deg(o['theta'])
 chart.plot(t,ang,color='#d3dde5',lw=2); trace,=chart.plot([],[],color='#df674b',lw=2.5); cursor=chart.axvline(0,color='#19334b',lw=1,alpha=.5)
 chart.set_xlim(t[0],t[-1]); chart.set_ylim(min(-2.6,float(ang.min())*1.1),max(2.6,float(ang.max())*1.1)); chart.set_xlabel(translate('仿真时间 / s')); chart.set_ylabel(translate('吊物弦摆角 / °')); chart.grid(alpha=.15)
 clock=fig.text(.64,.93 if EMPHASIS else .84,'',fontsize=19,weight='bold'); stats=fig.text(.64,.495,'',fontsize=13)
-if not EMPHASIS: fig.text(.055,.045,(f"{(t[-1]-t[0])/ARGS.speed:g} s video · {ARGS.speed:g}× | H={p['H']:g} m / B={p['B']:g} m / Rear={p['counterjibLength']:g} m | Counterweight={p['counterweightMass']/1000:g} t | " + ('実機未同定' if LANG == 'ja' else '工程尺度示例，未经实机标定')),fontsize=11,color='#738497')
+if not EMPHASIS: fig.text(.055,.045,((f"再生 {(t[-1]-t[0])/ARGS.speed:g} s・{ARGS.speed:g}倍速｜塔高 {p['H']:g} m・主ジブ {p['B']:g} m・カウンタージブ {p['counterjibLength']:g} m・配重 {p['counterweightMass']/1000:g} t｜実機未同定" if LANG == 'ja' else f"{(t[-1]-t[0])/ARGS.speed:g} s video · {ARGS.speed:g}× | H={p['H']:g} m / B={p['B']:g} m / Rear={p['counterjibLength']:g} m | Counterweight={p['counterweightMass']/1000:g} t | 工程尺度示例，未经实机标定")),fontsize=11,color='#738497')
 if EMPHASIS:
     fig.text(.055,.025,'表示倍率：初期形状からの構造変位 ×5 ／ ロープの水平振れ ×5　・　右側の数値・波形は実際の応答',fontsize=11,color='#63778b')
     trail,=ax.plot([],[],color='#df674b',alpha=.45,lw=2,ls='--',label='吊荷の軌跡')
