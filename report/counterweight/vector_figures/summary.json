@@ -1,0 +1,30 @@
+{
+  "source": "report/counterweight/simulation.mat",
+  "source_sha256": "fba1a950c2a61052e84f13e06d4b0f5cb0836405d83461dead270500accce35a",
+  "samples": 1201,
+  "constraint_definition": "upper X/Y, lower X/Y, trolley x-x_d; per-location infinity norms",
+  "constraint_max_m": {
+    "upper": 3.296918293926865e-12,
+    "lower": 1.1191048088221578e-12,
+    "trolley": 4.391154106997419e-12
+  },
+  "component_max_abs_m": {
+    "upper_x": 3.296918293926865e-12,
+    "upper_y": 8.551492847175268e-13,
+    "lower_x": 3.552713678800501e-15,
+    "lower_y": 1.1191048088221578e-12,
+    "trolley_x": 4.391154106997419e-12
+  },
+  "max_abs_angle_deg": 3.9662427986865185,
+  "post_hoist_max_abs_angle_deg": 3.9662427986865185,
+  "minimum_sampled_tension_N": 9639.637412455215,
+  "maximum_of_sampled_minimum_tension_N": 9956.566061462447,
+  "payload_vertical_rise_initial_to_final_m": 19.69400761708866,
+  "max_abs_displacement_change_mm": {
+    "topX": 18.37927128125426,
+    "tipY": 178.06810822386777,
+    "rearTipY": 11.291685356194279
+  },
+  "max_velocity_constraint_m_s": 6.07208987720706e-11,
+  "position_constraint_roundoff_crosscheck_m": 1.4210854715202004e-14
+}
